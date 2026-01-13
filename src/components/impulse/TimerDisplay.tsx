@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
-import { spacing, typography } from '../../constants/theme';
+import { spacing, typography, colors, gradients } from '../../constants/theme';
 import { useTheme } from '../../hooks/useTheme';
 import { formatCountdown, getTimerProgress } from '../../utils/formatters';
 import { ProgressBar } from '../ui';
@@ -20,22 +20,32 @@ export function TimerDisplay({
   showProgress = true,
   color,
 }: TimerDisplayProps) {
-  const { colors } = useTheme();
+  const { colors: themeColors } = useTheme();
   const now = Date.now();
   const isExpired = now >= expiresAt;
   const progress = getTimerProgress(createdAt, expiresAt, now);
+  
+  // Low time warning - less than 20% remaining
+  const isLowTime = !isExpired && progress > 0.8;
 
   const sizeStyles = {
     sm: {
-      fontSize: typography.size.sm,
+      fontSize: typography.size.md,
     },
     md: {
-      fontSize: typography.size.lg,
+      fontSize: typography.size.xl,
     },
     lg: {
-      fontSize: typography.size.xxl,
+      fontSize: typography.size.xxxl,
     },
   };
+
+  // Color logic: expired = green, low time = warning, normal = accent or provided color
+  const textColor = isExpired 
+    ? colors.success 
+    : isLowTime 
+      ? colors.warning 
+      : color || colors.accent1;
 
   return (
     <View style={styles.container}>
@@ -44,7 +54,7 @@ export function TimerDisplay({
           styles.time,
           {
             fontSize: sizeStyles[size].fontSize,
-            color: isExpired ? colors.success : color || colors.text,
+            color: textColor,
           },
         ]}
       >
@@ -54,7 +64,8 @@ export function TimerDisplay({
         <ProgressBar
           progress={progress}
           height={size === 'sm' ? 4 : size === 'md' ? 6 : 8}
-          color={isExpired ? colors.success : color}
+          gradient={isExpired ? gradients.success : undefined}
+          color={isExpired ? undefined : textColor}
           style={styles.progress}
         />
       )}
@@ -67,8 +78,9 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   time: {
-    fontWeight: typography.weight.bold,
+    fontWeight: typography.weight.extrabold,
     fontVariant: ['tabular-nums'],
+    letterSpacing: 0.5,
   },
   progress: {
     marginTop: spacing.sm,

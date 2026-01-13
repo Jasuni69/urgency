@@ -6,11 +6,14 @@ import {
   ViewStyle,
   TextStyle,
   ActivityIndicator,
+  View,
 } from 'react-native';
-import { colors, spacing, borderRadius, typography } from '../../constants/theme';
+import { LinearGradient } from 'expo-linear-gradient';
+import { colors, spacing, borderRadius, typography, gradients, shadows } from '../../constants/theme';
 import { useTheme } from '../../hooks/useTheme';
+import { haptics } from '../../utils/haptics';
 
-type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger';
+type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger' | 'success';
 type ButtonSize = 'sm' | 'md' | 'lg';
 
 interface ButtonProps {
@@ -40,16 +43,23 @@ export function Button({
 }: ButtonProps) {
   const { isDark, colors: themeColors } = useTheme();
 
+  const handlePress = () => {
+    haptics.buttonPress();
+    onPress();
+  };
+
   const getBackgroundColor = () => {
     if (disabled) return themeColors.border;
 
     switch (variant) {
       case 'primary':
-        return colors.primary;
+        return 'transparent'; // Gradient handles this
       case 'secondary':
         return themeColors.surfaceSecondary;
       case 'danger':
         return colors.danger;
+      case 'success':
+        return 'transparent'; // Gradient handles this
       case 'outline':
       case 'ghost':
         return 'transparent';
@@ -63,11 +73,11 @@ export function Button({
 
     switch (variant) {
       case 'primary':
+      case 'success':
+      case 'danger':
         return '#FFFFFF';
       case 'secondary':
         return themeColors.text;
-      case 'danger':
-        return '#FFFFFF';
       case 'outline':
         return colors.primary;
       case 'ghost':
@@ -83,41 +93,36 @@ export function Button({
     return 'transparent';
   };
 
+  const getGradientColors = () => {
+    if (variant === 'primary') return gradients.primary;
+    if (variant === 'success') return gradients.success;
+    return null;
+  };
+
   const sizeStyles = {
     sm: {
-      paddingVertical: spacing.sm,
+      paddingVertical: spacing.sm + 2,
       paddingHorizontal: spacing.md,
       fontSize: typography.size.sm,
     },
     md: {
-      paddingVertical: spacing.md - 4,
+      paddingVertical: spacing.md - 2,
       paddingHorizontal: spacing.lg,
       fontSize: typography.size.md,
     },
     lg: {
-      paddingVertical: spacing.md,
+      paddingVertical: spacing.md + 2,
       paddingHorizontal: spacing.xl,
       fontSize: typography.size.lg,
     },
   };
 
-  return (
-    <TouchableOpacity
-      onPress={onPress}
-      disabled={disabled || loading}
-      activeOpacity={0.7}
-      style={[
-        styles.button,
-        {
-          backgroundColor: getBackgroundColor(),
-          borderColor: getBorderColor(),
-          paddingVertical: sizeStyles[size].paddingVertical,
-          paddingHorizontal: sizeStyles[size].paddingHorizontal,
-        },
-        fullWidth && styles.fullWidth,
-        style,
-      ]}
-    >
+  const gradientColors = getGradientColors();
+  const useGradient = gradientColors && !disabled;
+  const shouldGlow = (variant === 'primary' || variant === 'success') && !disabled;
+
+  const buttonContent = (
+    <>
       {loading ? (
         <ActivityIndicator color={getTextColor()} size="small" />
       ) : (
@@ -138,6 +143,57 @@ export function Button({
           </Text>
         </>
       )}
+    </>
+  );
+
+  const buttonStyle: ViewStyle[] = [
+    styles.button,
+    {
+      backgroundColor: getBackgroundColor(),
+      borderColor: getBorderColor(),
+      paddingVertical: sizeStyles[size].paddingVertical,
+      paddingHorizontal: sizeStyles[size].paddingHorizontal,
+    },
+    fullWidth ? styles.fullWidth : {},
+    shouldGlow ? shadows.glow : {},
+    style || {},
+  ];
+
+  if (useGradient) {
+    return (
+      <TouchableOpacity
+        onPress={handlePress}
+        disabled={disabled || loading}
+        activeOpacity={0.8}
+        style={[fullWidth ? styles.fullWidth : {}, shouldGlow ? shadows.glow : {}, style || {}]}
+      >
+        <LinearGradient
+          colors={gradientColors}
+          start={gradients.horizontal.start}
+          end={gradients.horizontal.end}
+          style={[
+            styles.button,
+            styles.gradientButton,
+            {
+              paddingVertical: sizeStyles[size].paddingVertical,
+              paddingHorizontal: sizeStyles[size].paddingHorizontal,
+            },
+          ]}
+        >
+          {buttonContent}
+        </LinearGradient>
+      </TouchableOpacity>
+    );
+  }
+
+  return (
+    <TouchableOpacity
+      onPress={handlePress}
+      disabled={disabled || loading}
+      activeOpacity={0.8}
+      style={buttonStyle}
+    >
+      {buttonContent}
     </TouchableOpacity>
   );
 }
@@ -150,10 +206,13 @@ const styles = StyleSheet.create({
     borderRadius: borderRadius.md,
     borderWidth: 1.5,
   },
+  gradientButton: {
+    borderWidth: 0,
+  },
   fullWidth: {
     width: '100%',
   },
   text: {
-    fontWeight: typography.weight.semibold,
+    fontWeight: typography.weight.bold,
   },
 });

@@ -8,7 +8,7 @@ import {
   KeyboardAvoidingView,
   Platform,
 } from 'react-native';
-import { spacing, borderRadius } from '../../constants/theme';
+import { spacing, borderRadius, shadows } from '../../constants/theme';
 import { useTheme } from '../../hooks/useTheme';
 
 interface ModalProps {
@@ -45,6 +45,7 @@ export function Modal({
                 style={[
                   styles.content,
                   { backgroundColor: colors.surface },
+                  shadows.lg,
                 ]}
               >
                 {children}
@@ -60,7 +61,7 @@ export function Modal({
 const styles = StyleSheet.create({
   overlay: {
     flex: 1,
-    backgroundColor: 'rgba(0, 0, 0, 0.5)',
+    backgroundColor: 'rgba(0, 0, 0, 0.7)', // Darker overlay
     justifyContent: 'center',
     alignItems: 'center',
     padding: spacing.lg,

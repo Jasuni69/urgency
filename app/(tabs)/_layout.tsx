@@ -10,7 +10,7 @@ export default function TabLayout() {
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: colors.primary,
+        tabBarActiveTintColor: colors.accent1,
         tabBarInactiveTintColor: themeColors.textTertiary,
         tabBarStyle: {
           backgroundColor: themeColors.surface,

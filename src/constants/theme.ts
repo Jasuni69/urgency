@@ -1,42 +1,46 @@
 // Theme constants for the app
-// Clean, minimal design with calm color palette
+// Bold & Energetic design - Electric purple with cyan/lime accents
 
 export const colors = {
-  // Primary palette
-  primary: '#6366F1', // Indigo
-  primaryLight: '#818CF8',
-  primaryDark: '#4F46E5',
+  // Primary palette - Electric Violet
+  primary: '#8B5CF6',
+  primaryLight: '#A78BFA',
+  primaryDark: '#7C3AED',
 
-  // Semantic colors
-  success: '#10B981', // Emerald
-  successLight: '#34D399',
-  warning: '#F59E0B', // Amber
-  warningLight: '#FBBF24',
-  danger: '#EF4444', // Red
+  // Accent colors
+  accent1: '#22D3EE', // Cyan
+  accent2: '#84CC16', // Lime
+
+  // Semantic colors - Punchy
+  success: '#22C55E',
+  successLight: '#4ADE80',
+  warning: '#FBBF24',
+  warningLight: '#FCD34D',
+  danger: '#EF4444',
   dangerLight: '#F87171',
 
-  // Neutral palette - Light mode
+  // Neutral palette - Light mode (secondary)
   light: {
-    background: '#FAFAFA',
+    background: '#F8F7FF',
     surface: '#FFFFFF',
-    surfaceSecondary: '#F5F5F5',
+    surfaceSecondary: '#F0EFFF',
     text: '#18181B',
-    textSecondary: '#71717A',
-    textTertiary: '#A1A1AA',
-    border: '#E4E4E7',
-    borderLight: '#F4F4F5',
+    textSecondary: '#6B6B8D',
+    textTertiary: '#9898B3',
+    border: '#E4E4F0',
+    borderLight: '#F4F4FF',
   },
 
-  // Neutral palette - Dark mode
+  // Neutral palette - Dark mode (primary, colors pop)
   dark: {
-    background: '#09090B',
-    surface: '#18181B',
-    surfaceSecondary: '#27272A',
-    text: '#FAFAFA',
-    textSecondary: '#A1A1AA',
-    textTertiary: '#71717A',
-    border: '#27272A',
-    borderLight: '#3F3F46',
+    background: '#0F0F1A',
+    surface: '#1A1A2E',
+    surfaceSecondary: '#252542',
+    text: '#FFFFFF',
+    textSecondary: '#A1A1C7',
+    textTertiary: '#6B6B8D',
+    border: '#2D2D4A',
+    borderLight: '#3D3D5C',
   },
 
   // Category colors
@@ -49,7 +53,7 @@ export const colors = {
     green: '#22C55E',
     emerald: '#10B981',
     teal: '#14B8A6',
-    cyan: '#06B6D4',
+    cyan: '#22D3EE',
     sky: '#0EA5E9',
     blue: '#3B82F6',
     indigo: '#6366F1',
@@ -59,6 +63,18 @@ export const colors = {
     pink: '#EC4899',
     rose: '#F43F5E',
   },
+};
+
+// Gradient definitions
+export const gradients = {
+  primary: ['#8B5CF6', '#EC4899'] as const, // Purple to Pink
+  success: ['#22C55E', '#84CC16'] as const, // Green to Lime
+  xp: ['#8B5CF6', '#22D3EE'] as const, // Purple to Cyan
+  danger: ['#EF4444', '#F97316'] as const, // Red to Orange
+  // Start and end points for LinearGradient
+  horizontal: { start: { x: 0, y: 0.5 }, end: { x: 1, y: 0.5 } },
+  vertical: { start: { x: 0.5, y: 0 }, end: { x: 0.5, y: 1 } },
+  diagonal: { start: { x: 0, y: 0 }, end: { x: 1, y: 1 } },
 };
 
 export const spacing = {
@@ -88,20 +104,22 @@ export const typography = {
     xl: 20,
     xxl: 24,
     xxxl: 32,
-    display: 40,
+    display: 48,
+    hero: 64,
   },
-  // Font weights
+  // Font weights - bolder overall
   weight: {
     regular: '400' as const,
     medium: '500' as const,
     semibold: '600' as const,
     bold: '700' as const,
+    extrabold: '800' as const,
   },
   // Line heights
   lineHeight: {
-    tight: 1.2,
-    normal: 1.5,
-    relaxed: 1.75,
+    tight: 1.1,
+    normal: 1.4,
+    relaxed: 1.6,
   },
 };
 
@@ -109,30 +127,52 @@ export const shadows = {
   sm: {
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.05,
+    shadowOpacity: 0.2,
     shadowRadius: 2,
     elevation: 1,
   },
   md: {
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
+    shadowOpacity: 0.25,
     shadowRadius: 4,
     elevation: 2,
   },
   lg: {
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.15,
+    shadowOpacity: 0.3,
     shadowRadius: 8,
     elevation: 4,
+  },
+  // Glow effect - use sparingly (primary CTA, resist success, achievements only)
+  glow: {
+    shadowColor: '#8B5CF6',
+    shadowOffset: { width: 0, height: 0 },
+    shadowOpacity: 0.5,
+    shadowRadius: 12,
+    elevation: 8,
+  },
+  glowSuccess: {
+    shadowColor: '#22C55E',
+    shadowOffset: { width: 0, height: 0 },
+    shadowOpacity: 0.6,
+    shadowRadius: 16,
+    elevation: 8,
   },
 };
 
 export const animation = {
   duration: {
     fast: 150,
-    normal: 300,
-    slow: 500,
+    normal: 250,
+    slow: 400,
+    celebration: 1500,
+  },
+  // Spring configs for Reanimated
+  spring: {
+    bouncy: { damping: 10, stiffness: 100 },
+    snappy: { damping: 15, stiffness: 150 },
+    gentle: { damping: 20, stiffness: 80 },
   },
 };

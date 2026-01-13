@@ -14,13 +14,14 @@ interface StreakDisplayProps {
 
 export function StreakDisplay({ streak, category, compact = false }: StreakDisplayProps) {
   const { colors: themeColors } = useTheme();
+  const isActive = streak.currentStreak > 0;
 
   if (compact) {
     return (
       <View style={styles.compactContainer}>
         <Text style={styles.compactEmoji}>{category.emoji}</Text>
         <View style={styles.compactInfo}>
-          <Text style={[styles.compactStreak, { color: themeColors.text }]}>
+          <Text style={[styles.compactStreak, { color: isActive ? category.color : themeColors.textTertiary }]}>
             {streak.currentStreak}
           </Text>
           <Text style={[styles.compactLabel, { color: themeColors.textTertiary }]}>
@@ -37,7 +38,7 @@ export function StreakDisplay({ streak, category, compact = false }: StreakDispl
         <View
           style={[
             styles.emojiContainer,
-            { backgroundColor: category.color + '20' },
+            { backgroundColor: category.color + '30' },
           ]}
         >
           <Text style={styles.emoji}>{category.emoji}</Text>
@@ -50,18 +51,21 @@ export function StreakDisplay({ streak, category, compact = false }: StreakDispl
             {formatStreak(streak.currentStreak)}
           </Text>
         </View>
+        {isActive && streak.currentStreak >= 3 && (
+          <Text style={styles.fireEmoji}>🔥</Text>
+        )}
       </View>
 
       <View style={styles.stats}>
         <View style={styles.stat}>
-          <Text style={[styles.statValue, { color: category.color }]}>
+          <Text style={[styles.statValue, { color: isActive ? category.color : themeColors.textTertiary }]}>
             {streak.currentStreak}
           </Text>
           <Text style={[styles.statLabel, { color: themeColors.textTertiary }]}>
             Current
           </Text>
         </View>
-        <View style={styles.statDivider} />
+        <View style={[styles.statDivider, { backgroundColor: themeColors.border }]} />
         <View style={styles.stat}>
           <Text style={[styles.statValue, { color: themeColors.textSecondary }]}>
             {streak.longestStreak}
@@ -71,6 +75,9 @@ export function StreakDisplay({ streak, category, compact = false }: StreakDispl
           </Text>
         </View>
       </View>
+
+      {/* Accent line */}
+      <View style={[styles.accentLine, { backgroundColor: category.color }]} />
     </Card>
   );
 }
@@ -78,6 +85,7 @@ export function StreakDisplay({ streak, category, compact = false }: StreakDispl
 const styles = StyleSheet.create({
   card: {
     marginBottom: spacing.md,
+    overflow: 'hidden',
   },
   header: {
     flexDirection: 'row',
@@ -85,25 +93,28 @@ const styles = StyleSheet.create({
     marginBottom: spacing.md,
   },
   emojiContainer: {
-    width: 44,
-    height: 44,
+    width: 48,
+    height: 48,
     borderRadius: borderRadius.md,
     alignItems: 'center',
     justifyContent: 'center',
     marginRight: spacing.md,
   },
   emoji: {
-    fontSize: 22,
+    fontSize: 24,
   },
   textContainer: {
     flex: 1,
   },
   name: {
-    fontSize: typography.size.md,
-    fontWeight: typography.weight.semibold,
+    fontSize: typography.size.lg,
+    fontWeight: typography.weight.bold,
   },
   streakText: {
     fontSize: typography.size.sm,
+  },
+  fireEmoji: {
+    fontSize: 24,
   },
   stats: {
     flexDirection: 'row',
@@ -115,33 +126,43 @@ const styles = StyleSheet.create({
   },
   statDivider: {
     width: 1,
-    height: 30,
-    backgroundColor: colors.light.border,
+    height: 36,
     marginHorizontal: spacing.md,
   },
   statValue: {
-    fontSize: typography.size.xl,
-    fontWeight: typography.weight.bold,
+    fontSize: typography.size.xxl,
+    fontWeight: typography.weight.extrabold,
   },
   statLabel: {
     fontSize: typography.size.xs,
+    fontWeight: typography.weight.medium,
+    textTransform: 'uppercase',
+    letterSpacing: 0.5,
+  },
+  accentLine: {
+    position: 'absolute',
+    bottom: 0,
+    left: 0,
+    right: 0,
+    height: 3,
   },
   compactContainer: {
     alignItems: 'center',
     padding: spacing.sm,
   },
   compactEmoji: {
-    fontSize: 24,
+    fontSize: 28,
     marginBottom: spacing.xs,
   },
   compactInfo: {
     alignItems: 'center',
   },
   compactStreak: {
-    fontSize: typography.size.lg,
-    fontWeight: typography.weight.bold,
+    fontSize: typography.size.xl,
+    fontWeight: typography.weight.extrabold,
   },
   compactLabel: {
     fontSize: typography.size.xs,
+    fontWeight: typography.weight.medium,
   },
 });
